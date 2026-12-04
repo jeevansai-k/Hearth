@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Hearth
+Comment=Asks before apps connect to the internet
+Exec=hearth --background
+Icon=hearth
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

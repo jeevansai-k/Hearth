@@ -1,0 +1,11 @@
+[package]
+name = "hearth-proto"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+description = "Shared types for Hearth: rules, connections and IPC messages"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+regex.workspace = true

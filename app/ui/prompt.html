@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hearth — Connection Request</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/prompt.css">
+</head>
+<body>
+  <div class="prompt">
+    <div class="bar" data-tauri-drag-region>
+      <img src="img/app-icon.png" alt="" data-tauri-drag-region>
+      <span data-tauri-drag-region>Hearth</span>
+      <span class="spacer" data-tauri-drag-region></span>
+      <span class="counter" id="counter" data-tauri-drag-region></span>
+    </div>
+    <div class="stage" id="stage"></div>
+    <div class="choices" id="choices">
+      <label><span>Apply to</span><select class="popup" id="scope"></select></label>
+      <label><span>Remember</span><select class="popup" id="lifetime">
+        <option value="once">Just this once</option>
+        <option value="session">Until restart</option>
+        <option value="always">Forever</option>
+      </select></label>
+    </div>
+    <div class="actions">
+      <button class="btn large deny" id="deny" title="Block (Esc)">Block</button>
+      <button class="btn large primary" id="allow" title="Allow (Ctrl+Enter)">Allow</button>
+    </div>
+    <div class="countdown"><div class="track"><span id="progress"></span></div><span id="countdown-text"></span></div>
+  </div>
+  <div class="toast-layer"></div>
+  <script type="module" src="js/prompt.js"></script>
+</body>
+</html>

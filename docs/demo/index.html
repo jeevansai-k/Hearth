@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hearth</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><i class="a-on"></i><i class="a-paused"></i><i class="a-off"></i></div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><img src="img/app-icon.png" alt=""><span>Hearth</span></div>
+      <nav class="nav" aria-label="Sections">
+        <div class="nav-indicator" aria-hidden="true"></div>
+        <button data-view="overview" aria-current="page"><span data-icon="overview"></span>Overview</button>
+        <button data-view="activity"><span data-icon="activity"></span>Activity</button>
+        <button data-view="rules"><span data-icon="rules"></span>Rules<span class="count" id="rule-count"></span></button>
+        <button data-view="settings"><span data-icon="settings"></span>Settings</button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="service-card" id="service-card" data-state="off">
+          <span class="dot"></span>
+          <div class="service-text"><div class="t-headline" id="service-title">Connecting…</div><div class="t-caption" id="service-caption"></div><div id="service-spark"></div></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="view" id="view-overview">
+        <header class="view-header"><h1 class="t-large-title" style="margin:0">Overview</h1></header>
+        <div class="view-body" id="overview-body"></div>
+      </section>
+
+      <section class="view" id="view-activity" hidden>
+        <header class="view-header">
+          <h1 class="t-large-title" style="margin:0">Activity</h1>
+          <div class="spacer"></div>
+          <div id="activity-filter"></div>
+          <label class="field search"><span data-icon="search"></span><input id="activity-search" type="search" placeholder="Search apps, hosts, ports" autocomplete="off" spellcheck="false"></label>
+        </header>
+        <div class="view-body" id="activity-body"></div>
+      </section>
+
+      <section class="view" id="view-rules" hidden>
+        <header class="view-header">
+          <h1 class="t-large-title" style="margin:0">Rules</h1>
+          <div class="spacer"></div>
+          <label class="field search"><span data-icon="search"></span><input id="rules-search" type="search" placeholder="Search rules" autocomplete="off" spellcheck="false"></label>
+          <button class="btn primary" id="new-rule"><span data-icon="plus"></span>New Rule</button>
+        </header>
+        <div class="view-body" id="rules-body"></div>
+      </section>
+
+      <section class="view" id="view-settings" hidden>
+        <header class="view-header"><h1 class="t-large-title" style="margin:0">Settings</h1></header>
+        <div class="view-body settings" id="settings-body"></div>
+      </section>
+    </main>
+  </div>
+  <div class="toast-layer"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

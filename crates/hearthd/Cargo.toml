@@ -1,0 +1,21 @@
+[package]
+name = "hearthd"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+description = "Hearth packet filter service"
+
+[[bin]]
+name = "hearthd"
+path = "src/main.rs"
+
+[dependencies]
+hearth-proto = { path = "../hearth-proto" }
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+nfq = "0.2"
+libc = "0.2"

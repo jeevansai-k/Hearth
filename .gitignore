@@ -1,0 +1,6 @@
+/target
+/dist
+/app/src-tauri/gen
+/app/src-tauri/binaries
+/brag-output
+/docs/.taste-skill/
