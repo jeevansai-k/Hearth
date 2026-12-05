@@ -261,8 +261,11 @@ section { position: relative; }
 
 /* ── Film ────────────────────────────────────────────────────────────── */
 .film { position: relative; max-width: 1120px; margin: 0 auto; border-radius: var(--r-lg); overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--card-line), 0 50px 120px rgba(0, 0, 0, 0.6); aspect-ratio: 16 / 9; }
+.film picture { display: block; width: 100%; height: 100%; }
 .film video, .film img { width: 100%; height: 100%; object-fit: cover; }
 .film iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #141113; }
+/* On phones the live demo is a tall, phone-shaped window, so the app uses its compact layout. */
+@media (max-width: 828px) { .film.demo { aspect-ratio: auto; height: min(640px, calc(100svh - 140px)); min-height: 460px; } .film.demo img { object-position: top center; } }
 .film__play {
   position: absolute; inset: 0; display: grid; place-items: center; border: 0; background: transparent; cursor: pointer; padding: 0;
 }

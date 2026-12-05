@@ -979,6 +979,8 @@ function renderAll() {
 buildOverview();
 renderAll();
 requestAnimationFrame(() => placeIndicator(true));
+// The sidebar turns into a tab bar at compact widths; put the highlight back when it returns.
+matchMedia("(max-width: 780px)").addEventListener("change", () => requestAnimationFrame(() => placeIndicator(true)));
 // ?view=rules opens a section directly (used by the website's live demo).
 const startView = new URLSearchParams(location.search).get("view");
 if (["activity", "rules", "settings"].includes(startView)) setTimeout(() => show(startView, true), 0);

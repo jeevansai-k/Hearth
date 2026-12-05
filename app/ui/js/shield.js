@@ -57,10 +57,19 @@ export class LiveShield {
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     this.w = r.width;
     this.h = r.height;
-    this.cx = r.width > 640 ? r.width * 0.72 : r.width / 2;
-    this.cy = r.height / 2;
-    this.ring = Math.min(r.height * 0.3, 74);
-    this.outer = Math.min(r.height * 0.47, this.ring + 62, r.width - this.cx - 14);
+    // A layout can reserve a band at the bottom for the shield (the app's compact layout does).
+    const band = parseFloat(getComputedStyle(this.canvas).getPropertyValue("--shield-band")) || 0;
+    if (band) {
+      this.cx = r.width / 2;
+      this.cy = r.height - band / 2;
+      this.ring = Math.min(band * 0.27, 74);
+      this.outer = Math.min(band / 2 - 8, this.ring + 62, r.width / 2 - 14);
+    } else {
+      this.cx = r.width > 640 ? r.width * 0.72 : r.width / 2;
+      this.cy = r.height / 2;
+      this.ring = Math.min(r.height * 0.3, 74);
+      this.outer = Math.min(r.height * 0.47, this.ring + 62, r.width - this.cx - 14);
+    }
     this.draw();
   }
 
