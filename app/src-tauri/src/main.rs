@@ -96,6 +96,7 @@ pub fn show_prompt_window(app: &AppHandle) {
             .resizable(false)
             .decorations(false)
             .always_on_top(true)
+            .background_color(tauri::window::Color(31, 27, 29, 255))
             .center()
             .focused(true)
             .build();

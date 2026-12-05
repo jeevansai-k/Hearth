@@ -95,15 +95,18 @@ their destination; blocked ones strike the ring and bounce back. Each host keeps
 <table>
 <tr>
 <td width="62%"><img src="docs/media/overview-dark.png" alt="Overview: the Live Shield, allowed and blocked counts and the last hour as a chart"></td>
-<td width="38%"><img src="docs/media/prompt-light.png" alt="A request: curl wants to connect to sh.rustup.rs"></td>
+<td width="38%"><img src="docs/media/prompt-dark.png" alt="A request: curl wants to connect to sh.rustup.rs"></td>
 </tr>
 <tr>
 <td width="62%"><img src="docs/media/rules-dark.png" alt="Rules drawn as routes from app to destination"></td>
-<td width="38%"><img src="docs/media/prompt-dark.png" alt="The request window in dark mode"></td>
+<td width="38%"><img src="docs/media/settings-dark.png" alt="Settings: protection, defaults for requests, appearance and the service"></td>
+</tr>
+<tr>
+<td colspan="2"><img src="docs/media/activity-dark.png" alt="Activity: every decided connection with the app behind it, grouped by time, with a strip of the most active apps"></td>
 </tr>
 </table>
 
-<sub>Light and dark follow your system. Motion uses interruptible springs and calms down under <i>reduce motion</i>.</sub>
+<sub>🌙 <b>Dark by default</b> — Hearth glows in a dark room, like the hearth it's named after. Light or <i>Match system</i> is one click away in Settings. Motion uses interruptible springs and calms down under <i>reduce motion</i>.</sub>
 
 <br>
 
@@ -195,6 +198,7 @@ You need Rust, the Tauri CLI (`cargo install tauri-cli`) and WebKitGTK 4.1 devel
 cargo test                      # 19 unit tests, including 200,000 rounds of random packets
 ./scripts/test-netns.sh         # 27 live checks against the real kernel queue, no root needed
 python3 scripts/serve-ui.py     # the app's UI in a browser with demo data (port 4173)
+node tests/site/interactions.mjs   # the website's gestures in headless Chrome (17 checks)
 ```
 
 `test-netns.sh` runs `hearthd` inside a private user and network namespace and drives it with real

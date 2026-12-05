@@ -35,7 +35,7 @@ function placeIndicator(instant) {
   instant ? setStyle(indicator, props) : animate(indicator, props, { response: 0.32 });
 }
 
-function show(view) {
+function show(view, instant = false) {
   if (view === state.view) return;
   const prev = $(`#view-${state.view}`);
   const next = $(`#view-${view}`);
@@ -45,8 +45,11 @@ function show(view) {
   if (view !== "activity") closeInspector();
   prev.hidden = true;
   next.hidden = false;
-  setStyle(next, { opacity: 0, y: 6 });
-  animate(next, { opacity: 1, y: 0 }, { response: 0.26 });
+  if (instant) setStyle(next, { opacity: 1, y: 0 });
+  else {
+    setStyle(next, { opacity: 0, y: 6 });
+    animate(next, { opacity: 1, y: 0 }, { response: 0.26 });
+  }
   if (view === "activity") renderActivity(true);
   ov.shield?.setVisible(view === "overview");
 }
@@ -853,6 +856,12 @@ function buildSettings() {
     h("option", { value: "process" }, "This app, any host"), h("option", { value: "host" }, "Any app, this host"));
   st.scope.addEventListener("change", () => setConfig({ default_scope: st.scope.value }));
   st.loopback = switchControl({ checked: false, label: "Filter local connections", onChange: (v) => setConfig({ intercept_loopback: v }) });
+  st.theme = segmented({
+    label: "Appearance",
+    value: window.hearthTheme?.get() || "dark",
+    options: [["dark", "Dark"], ["light", "Light"], ["system", "Match system"]],
+    onChange: (v) => window.hearthTheme?.set(v),
+  });
   st.autostart = switchControl({ checked: !!state.info.autostart, label: "Open at login", onChange: async (v) => {
     try { state.info.autostart = await invoke("set_autostart", { enabled: v }); }
     catch (e) { toast(String(e), { error: true }); st.autostart.setChecked(!v); }
@@ -895,7 +904,9 @@ function buildSettings() {
   body.append(
     st.configGroups,
     h("div", { class: "group" }, h("div", { class: "t-overline" }, "App"),
-      h("div", { class: "card" }, setRow("Open at login", "Keep Hearth ready to ask about new connections.", st.autostart))),
+      h("div", { class: "card" },
+        setRow("Appearance", "Dark suits a firewall that watches all day. Light and your system setting are here too.", st.theme),
+        setRow("Open at login", "Keep Hearth ready to ask about new connections.", st.autostart))),
     h("div", { class: "group" }, h("div", { class: "t-overline" }, "Service"), st.serviceRows),
     h("div", { class: "group", style: { display: "flex", gap: "8px" } },
       st.reset, h("div", { style: { flex: 1 } }),
@@ -970,7 +981,7 @@ renderAll();
 requestAnimationFrame(() => placeIndicator(true));
 // ?view=rules opens a section directly (used by the website's live demo).
 const startView = new URLSearchParams(location.search).get("view");
-if (["activity", "rules", "settings"].includes(startView)) setTimeout(() => show(startView), 0);
+if (["activity", "rules", "settings"].includes(startView)) setTimeout(() => show(startView, true), 0);
 
 (async () => {
   state.info = await invoke("app_info").catch(() => ({}));

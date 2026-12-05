@@ -31,7 +31,7 @@ export class LiveShield {
     this.icon.src = "img/app-icon.png";
     this.icon.onload = () => this.draw();
     this.readColors();
-    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { this.readColors(); this.draw(); });
+    document.addEventListener("hearth-theme", () => requestAnimationFrame(() => { this.readColors(); this.draw(); }));
     new ResizeObserver(() => this.resize()).observe(canvas);
     canvas.addEventListener("pointermove", (e) => this.hover(e));
     canvas.addEventListener("pointerleave", () => (this.tooltip.hidden = true));

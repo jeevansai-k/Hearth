@@ -18,7 +18,8 @@
         "minWidth": 860,
         "minHeight": 580,
         "center": true,
-        "visible": false
+        "visible": false,
+        "backgroundColor": "#141113"
       }
     ],
     "security": {
@@ -27,17 +28,30 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["deb", "appimage"],
+    "targets": [
+      "deb",
+      "appimage"
+    ],
     "category": "Utility",
     "shortDescription": "See and control which apps connect to the internet",
     "longDescription": "Hearth is an interactive application firewall. When a program opens a new outbound connection, Hearth asks whether to allow it, and remembers your answer as a rule.",
     "publisher": "Hearth",
     "copyright": "Copyright © 2026 Jeevansai",
-    "icon": ["icons/32x32.png", "icons/64x64.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.png"],
-    "externalBin": ["binaries/hearthd"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/64x64.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png"
+    ],
+    "externalBin": [
+      "binaries/hearthd"
+    ],
     "linux": {
       "deb": {
-        "depends": ["nftables"],
+        "depends": [
+          "nftables"
+        ],
         "section": "net",
         "priority": "optional",
         "files": {
